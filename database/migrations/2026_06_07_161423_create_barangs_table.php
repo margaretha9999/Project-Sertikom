@@ -6,33 +6,43 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('barangs', function (Blueprint $table) {
-            $table->id();
+        Schema::table('barangs', function (Blueprint $table) {
 
-            $table->foreignId('kategori_id')
-                ->constrained('kategoris')
-                ->cascadeOnDelete();
+            $table->string('satuan')->nullable()->after('stok');
 
-            $table->string('nama_barang');
-            $table->integer('stok')->default(0);
-            $table->decimal('harga', 12, 2)->nullable();
-            $table->string('foto')->nullable();
-            $table->text('deskripsi')->nullable();
+            $table->integer('stok_minimum')
+                  ->default(0)
+                  ->after('satuan');
 
-            $table->timestamps();
+            $table->decimal('harga_beli', 12, 2)
+                  ->nullable()
+                  ->after('harga');
+
+            $table->string('berat_ukuran')
+                  ->nullable()
+                  ->after('harga_beli');
+
+            $table->string('lokasi_simpan')
+                  ->nullable()
+                  ->after('berat_ukuran');
+
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('barangs');
+        Schema::table('barangs', function (Blueprint $table) {
+
+            $table->dropColumn([
+                'satuan',
+                'stok_minimum',
+                'harga_beli',
+                'berat_ukuran',
+                'lokasi_simpan'
+            ]);
+
+        });
     }
 };

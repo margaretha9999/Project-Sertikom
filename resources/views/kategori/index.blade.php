@@ -9,7 +9,7 @@
             </p>
         </div>
 
-        <a href="{{ route('kategori.create') }}" class="btn btn-primary">
+        <a href="{{ route('kategori.create') }}" class="btn btn-pink px-4">
             <i class="bi bi-plus-circle"></i>
             Tambah Kategori
         </a>
@@ -59,7 +59,7 @@
 
                                 <td>
                                     <strong>
-                                        {{ $kategori->nama }}
+                                        {{ $kategori->nama_kategori }}
                                     </strong>
                                 </td>
 

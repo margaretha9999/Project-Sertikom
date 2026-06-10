@@ -36,7 +36,7 @@
 
                         <tr>
                             <th>Kategori</th>
-                            <td>{{ $barang->kategori->nama }}</td>
+                            <td>{{ $barang->kategori->nama_kategori }}</td>
                         </tr>
 
                         <tr>

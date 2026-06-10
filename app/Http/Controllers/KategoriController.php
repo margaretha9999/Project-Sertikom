@@ -22,11 +22,13 @@ class KategoriController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama' => 'required|max:255'
+            'nama_kategori' => 'required|max:255',
+            'deskripsi' => 'nullable'
         ]);
 
         Kategori::create([
-            'nama' => $request->nama
+            'nama_kategori' => $request->nama_kategori,
+            'deskripsi' => $request->deskripsi
         ]);
 
         return redirect()
@@ -39,20 +41,22 @@ class KategoriController extends Controller
         return view('kategori.edit', compact('kategori'));
     }
 
-    public function update(Request $request, Kategori $kategori)
-    {
-        $request->validate([
-            'nama' => 'required|max:255'
-        ]);
+public function update(Request $request, Kategori $kategori)
+{
+    $request->validate([
+        'nama_kategori' => 'required|max:255',
+        'deskripsi' => 'nullable'
+    ]);
 
-        $kategori->update([
-            'nama' => $request->nama
-        ]);
+    $kategori->update([
+        'nama_kategori' => $request->nama_kategori,
+        'deskripsi' => $request->deskripsi
+    ]);
 
-        return redirect()
-            ->route('kategori.index')
-            ->with('success', 'Kategori berhasil diubah');
-    }
+    return redirect()
+        ->route('kategori.index')
+        ->with('success', 'Kategori berhasil diubah');
+}
 
     public function destroy(Kategori $kategori)
     {

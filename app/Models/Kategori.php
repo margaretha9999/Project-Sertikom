@@ -6,12 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Kategori extends Model
 {
+    protected $table = 'categories';
+
     protected $fillable = [
-        'nama',
+        'nama_kategori',
+        'deskripsi',
     ];
 
     public function barangs()
     {
-        return $this->hasMany(Barang::class);
+        return $this->hasMany(
+            Barang::class,
+            'category_id'
+        );
     }
 }

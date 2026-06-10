@@ -27,7 +27,7 @@
                                 Nama Kategori
                             </label>
 
-                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror"
+                            <input type="text" name="nama_kategori" class="form-control @error('nama') is-invalid @enderror"
                                 value="{{ old('nama') }}" placeholder="Masukkan nama kategori">
 
                             @error('nama')

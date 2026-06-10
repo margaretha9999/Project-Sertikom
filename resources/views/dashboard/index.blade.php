@@ -9,113 +9,148 @@
             </h2>
 
             <p class="text-muted">
-                Sistem Stok Opname Frozen Food
+                Sistem Stok Frozen Food
             </p>
         </div>
 
-        <div class="row mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
 
-            <div class="col-md-4">
 
-                <div class="card shadow-sm border-0">
+    <a href="{{ route('barang.create') }}"
+       class="btn btn-success">
 
-                    <div class="card-body">
+        + Tambah Barang
 
-                        <h6 class="text-muted">
-                            Total Barang
-                        </h6>
+    </a>
 
-                        <h2 class="fw-bold">
-                            {{ $totalBarang }}
-                        </h2>
+</div>
 
-                    </div>
+<div class="row mb-4">
 
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="card shadow-sm border-0">
-
-                    <div class="card-body">
-
-                        <h6 class="text-muted">
-                            Total Kategori
-                        </h6>
-
-                        <h2 class="fw-bold">
-                            {{ $totalKategori }}
-                        </h2>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="card shadow-sm border-0">
-
-                    <div class="card-body">
-
-                        <h6 class="text-muted">
-                            Total Stok
-                        </h6>
-
-                        <h2 class="fw-bold">
-                            {{ $totalStok }}
-                        </h2>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
+    <div class="col-md-3">
         <div class="card shadow-sm border-0">
-
             <div class="card-body">
+                <small class="text-muted">
+                    Total Barang
+                </small>
 
-                <form method="GET">
+                <h2 class="fw-bold">
+                    {{ $totalBarang }}
+                </h2>
+            </div>
+        </div>
+    </div>
 
-                    <div class="row">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <small class="text-muted">
+                    Total Kategori
+                </small>
 
-                        <div class="col-md-5">
+                <h2 class="fw-bold">
+                    {{ $totalKategori }}
+                </h2>
+            </div>
+        </div>
+    </div>
 
-                            <input type="text" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="Cari nama barang...">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <small class="text-muted">
+                    Stok Menipis
+                </small>
 
-                        </div>
+                <h2 class="fw-bold text-warning">
+                    {{ $stokMenipis }}
+                </h2>
+            </div>
+        </div>
+    </div>
 
-                        <div class="col-md-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <small class="text-muted">
+                    Stok Habis
+                </small>
 
-                            <select name="kategori" class="form-select">
+                <h2 class="fw-bold text-danger">
+                    {{ $stokHabis }}
+                </h2>
+            </div>
+        </div>
+    </div>
 
-                                <option value="">
-                                    Semua Kategori
-                                </option>
+</div>
 
-                                @foreach ($kategoris as $kategori)
-                                    <option value="{{ $kategori->id }}"
-                                        {{ request('kategori') == $kategori->id ? 'selected' : '' }}>
+ <div class="card shadow-sm border-0">
 
-                                        {{ $kategori->nama }}
+    <div class="card-body">
 
-                                    </option>
-                                @endforeach
+        <form method="GET" action="{{ route('dashboard') }}">
 
-                            </select>
+            <div class="row">
 
-                        </div>
+                <div class="col-md-5">
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ request('search') }}"
+                        class="form-control"
+                        placeholder="Cari nama barang..."
+                    >
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <select name="kategori" class="form-select">
+
+                        <option value="">
+                            Semua Kategori
+                        </option>
+
+                        @foreach ($kategoris as $kategori)
+
+                            <option
+                                value="{{ $kategori->id }}"
+                                {{ request('kategori') == $kategori->id ? 'selected' : '' }}
+                            >
+
+                                {{ $kategori->nama_kategori }}
+
+                            </option>
+
+                        @endforeach
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <button type="submit" class="btn btn-pink px-4">
+
+                        Cari
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
                         <div class="col-md-3">
 
-                            <button class="btn btn-primary w-100">
+                            <button class="btn btn-pink px-4">
 
                                 Cari
 

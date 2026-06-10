@@ -10,27 +10,58 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        $search = $request->search;
-        $kategori = $request->kategori;
-
         $query = Barang::with('kategori');
 
-        if ($search) {
-            $query->where('nama_barang', 'like', "%{$search}%");
+        // SEARCH
+        if ($request->filled('search')) {
+
+            $query->where(
+                'nama_barang',
+                'like',
+                '%' . $request->search . '%'
+            );
         }
 
-        if ($kategori) {
-            $query->where('kategori_id', $kategori);
+        // FILTER KATEGORI
+        if ($request->filled('kategori')) {
+
+            $query->where(
+                'category_id',
+                $request->kategori
+            );
         }
 
-        $barangs = $query->latest()->paginate(10);
+        $barangs = $query->paginate(10);
 
-        return view('dashboard.index', [
-            'barangs' => $barangs,
-            'kategoris' => Kategori::all(),
-            'totalBarang' => Barang::count(),
-            'totalKategori' => Kategori::count(),
-            'totalStok' => Barang::sum('stok')
-        ]);
+        $totalBarang = Barang::count();
+
+        $totalKategori = Kategori::count();
+
+        $stokMenipis = Barang::whereColumn(
+            'stok',
+            '<=',
+            'stok_minimum'
+        )
+        ->where('stok', '>', 0)
+        ->count();
+
+        $stokHabis = Barang::where(
+            'stok',
+            0
+        )->count();
+
+        $kategoris = Kategori::all();
+
+        return view(
+            'dashboard',
+            compact(
+                'barangs',
+                'totalBarang',
+                'totalKategori',
+                'stokMenipis',
+                'stokHabis',
+                'kategoris'
+            )
+        );
     }
 }

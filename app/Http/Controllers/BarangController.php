@@ -28,31 +28,51 @@ class BarangController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'kategori_id' => 'required',
-            'nama_barang' => 'required',
-            'stok' => 'required|integer',
-            'harga' => 'nullable|numeric',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'kategori_id'    => 'required',
+            'nama_barang'    => 'required',
+            'stok'           => 'required|integer',
+
+            'satuan'         => 'nullable|string|max:50',
+            'stok_minimum'   => 'nullable|integer',
+
+            'harga'          => 'nullable|numeric',
+            'harga_beli'     => 'nullable|numeric',
+
+            'berat_ukuran'   => 'nullable|string|max:100',
+            'lokasi_simpan'  => 'nullable|string|max:100',
+
+            'foto'           => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'deskripsi'      => 'nullable',
         ]);
 
         $foto = null;
 
         if ($request->hasFile('foto')) {
-            $foto = $request->file('foto')
-                ->store('barang', 'public');
+            $foto = $request->file('foto')->store('barang', 'public');
         }
 
         Barang::create([
-            'kategori_id' => $request->kategori_id,
-            'nama_barang' => $request->nama_barang,
-            'stok' => $request->stok,
-            'harga' => $request->harga,
-            'foto' => $foto,
-            'deskripsi' => $request->deskripsi,
+            'category_id'    => $request->kategori_id,
+            'nama_barang'    => $request->nama_barang,
+            'foto'           => $foto,
+
+            'stok'           => $request->stok,
+            'stok_minimum'   => $request->stok_minimum,
+
+            'satuan'         => $request->satuan,
+
+            'harga_beli'     => $request->harga_beli,
+            'harga_jual'     => $request->harga,
+
+            'berat'          => $request->berat_ukuran,
+
+            'lokasi_simpan'  => $request->lokasi_simpan,
+
+            'deskripsi'      => $request->deskripsi,
         ]);
 
         return redirect()
-            ->route('barang.index')
+            ->route('dashboard')
             ->with('success', 'Barang berhasil ditambahkan');
     }
 
@@ -73,7 +93,7 @@ class BarangController extends Controller
         $request->validate([
             'kategori_id' => 'required',
             'nama_barang' => 'required',
-            'stok' => 'required|integer',
+            'stok'        => 'required|integer',
         ]);
 
         if ($request->hasFile('foto')) {
@@ -87,12 +107,24 @@ class BarangController extends Controller
         }
 
         $barang->update([
-            'kategori_id' => $request->kategori_id,
-            'nama_barang' => $request->nama_barang,
-            'stok' => $request->stok,
-            'harga' => $request->harga,
-            'deskripsi' => $request->deskripsi,
-            'foto' => $barang->foto
+            'category_id'    => $request->kategori_id,
+            'nama_barang'    => $request->nama_barang,
+
+            'stok'           => $request->stok,
+            'stok_minimum'   => $request->stok_minimum,
+
+            'satuan'         => $request->satuan,
+
+            'harga_beli'     => $request->harga_beli,
+            'harga_jual'     => $request->harga,
+
+            'berat'          => $request->berat_ukuran,
+
+            'lokasi_simpan'  => $request->lokasi_simpan,
+
+            'deskripsi'      => $request->deskripsi,
+
+            'foto'           => $barang->foto,
         ]);
 
         if ($request->from === 'dashboard') {
@@ -114,14 +146,12 @@ class BarangController extends Controller
 
         $barang->delete();
 
-        // jika dari dashboard
         if ($request->from === 'dashboard') {
             return redirect()
                 ->route('dashboard')
                 ->with('success', 'Barang berhasil dihapus');
         }
 
-        // default
         return redirect()
             ->route('barang.index')
             ->with('success', 'Barang berhasil dihapus');

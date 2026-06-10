@@ -6,17 +6,26 @@ use Illuminate\Database\Eloquent\Model;
 
 class Barang extends Model
 {
+    protected $table = 'products';
+
     protected $fillable = [
-        'kategori_id',
+        'category_id',
         'nama_barang',
         'stok',
-        'harga',
-        'foto',
-        'deskripsi'
+        'stok_minimum',
+        'satuan',
+        'harga_beli',
+        'harga_jual',
+        'berat',
+        'lokasi_simpan',
+        'deskripsi',
     ];
 
     public function kategori()
     {
-        return $this->belongsTo(Kategori::class);
+        return $this->belongsTo(
+            Kategori::class,
+            'category_id'
+        );
     }
 }

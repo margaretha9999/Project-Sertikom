@@ -15,7 +15,7 @@
 
         </div>
 
-        <a href="{{ route('barang.create') }}" class="btn btn-primary">
+        <a href="{{ route('barang.create') }}" class="btn btn-pink px-4">
 
             + Tambah Barang
 

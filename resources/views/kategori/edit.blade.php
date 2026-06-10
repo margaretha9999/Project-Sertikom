@@ -1,67 +1,68 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="row justify-content-center">
+<div class="row justify-content-center">
 
-        <div class="col-md-8">
+    <div class="col-md-8">
 
-            <div class="card shadow-sm border-0">
+        <div class="card shadow-sm border-0">
 
-                <div class="card-header bg-warning">
+            <div class="card-header bg-warning">
 
-                    <h4 class="mb-0">
-                        Edit Kategori
-                    </h4>
+                <h4 class="mb-0">
+                    Edit Kategori
+                </h4>
 
-                </div>
+            </div>
 
-                <div class="card-body">
+            <div class="card-body">
 
-                    <form action="{{ route('kategori.update', $kategori->id) }}" method="POST">
+                <form action="{{ route('kategori.update', $kategori->id) }}" method="POST">
 
-                        @csrf
-                        @method('PUT')
+                    @csrf
+                    @method('PUT')
 
-                        <div class="mb-3">
+                    <div class="mb-3">
 
-                            <label class="form-label">
-                                Nama Kategori
-                            </label>
+                        <label class="form-label">
+                            Nama Kategori
+                        </label>
 
-                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror"
-                                value="{{ old('nama', $kategori->nama) }}" placeholder="Masukkan nama kategori">
+                        <input
+                            type="text"
+                            name="nama_kategori"
+                            class="form-control @error('nama_kategori') is-invalid @enderror"
+                            value="{{ old('nama_kategori', $kategori->nama_kategori) }}"
+                            placeholder="Masukkan nama kategori">
 
-                            @error('nama')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
+                        @error('nama_kategori')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
 
-                        </div>
+                    </div>
 
-                        <div class="d-flex justify-content-between">
 
-                            <a href="{{ route('kategori.index') }}" class="btn btn-secondary">
+                    <div class="d-flex justify-content-between">
 
-                                Kembali
+                        <a href="{{ route('kategori.index') }}" class="btn btn-secondary">
+                            Kembali
+                        </a>
 
-                            </a>
+                        <button type="submit" class="btn btn-warning">
+                            Update
+                        </button>
 
-                            <button type="submit" class="btn btn-warning">
+                    </div>
 
-                                Update
-
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                </div>
+                </form>
 
             </div>
 
         </div>
 
     </div>
+
+</div>
 @endsection
